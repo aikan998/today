@@ -1,0 +1,19 @@
+name: Hello Actions Demo
+
+# 只能手动触发：仓库 Actions 页面点 "Run workflow"
+on:
+  workflow_dispatch:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 打印一段话
+        run: |
+          echo "Hello from GitHub Actions!"
+          echo "当前 UTC 时间: $(date -u '+%Y-%m-%d %H:%M:%S')"
+          echo "运行环境: $(uname -srm)"
+
+      - name: 跑一小段脚本
+        run: |
+          python3 -c "print('1 到 10 求和 =', sum(range(1, 11)))"
